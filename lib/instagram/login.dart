@@ -102,7 +102,10 @@ class _InstaLoginState extends State<InstaLogin> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: TextFormField(
-                        decoration: InputDecoration(hint: Text("Email")),
+                        decoration: InputDecoration(
+                          hint: Text("Email"),
+                          border: InputBorder.none,
+                        ),
                         controller: emailController,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
@@ -125,7 +128,10 @@ class _InstaLoginState extends State<InstaLogin> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: TextFormField(
-                        decoration: InputDecoration(hint: Text("Password")),
+                        decoration: InputDecoration(
+                          hint: Text("Password"),
+                          border: InputBorder.none,
+                        ),
                         controller: passwordController,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
