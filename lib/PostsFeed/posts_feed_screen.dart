@@ -21,6 +21,7 @@ class _PostsFeedScreenState extends State<PostsFeedScreen> {
   @override
   void initState() {
     super.initState();
+    print("initState called");
     _fetchPosts();
   }
 
@@ -38,7 +39,7 @@ class _PostsFeedScreenState extends State<PostsFeedScreen> {
       if (response.statusCode == 200) {
         final List<dynamic> rawList = jsonDecode(response.body);
         setState(() {
-          _posts = rawList.map((item) => PostModel.fromJson(item)).toList();
+          _posts = rawList.map((json) => PostModel.fromJson(json)).toList();
           _isLoading = false;
         });
       } else {

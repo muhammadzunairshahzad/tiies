@@ -11,9 +11,14 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.orange)),
-      home: PostsFeedScreen(),
-    );
+    return
+    //   ChangeNotifierProvider(
+    //   create: (_) => PostProvider()..fetchPosts(),
+    //   child: const MaterialApp(
+    //     debugShowCheckedModeBanner: false,
+    //     home: PostsFeedsScreen(),
+    //   ),
+    // );
+    MaterialApp(debugShowCheckedModeBanner: false, home: PostsFeedScreen());
   }
 }

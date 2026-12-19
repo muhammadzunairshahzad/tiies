@@ -15,7 +15,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
   final _formKey = GlobalKey<FormState>();
   final _titleController = TextEditingController();
   final _bodyController = TextEditingController();
-  bool _isSubmitting = false;
+  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -27,7 +27,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
   Future<void> _submitPost() async {
     if (!_formKey.currentState!.validate()) return;
 
-    setState(() => _isSubmitting = true);
+    setState(() => _isLoading = true);
 
     final draft = PostModel(
       id: 0,
@@ -50,7 +50,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
         Navigator.pop(context, created);
       }
     } finally {
-      if (mounted) setState(() => _isSubmitting = false);
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 
@@ -91,8 +91,8 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                 width: double.infinity,
                 height: 48,
                 child: ElevatedButton(
-                  onPressed: _isSubmitting ? null : _submitPost,
-                  child: _isSubmitting
+                  onPressed: _isLoading ? null : _submitPost,
+                  child: _isLoading
                       ? const CircularProgressIndicator()
                       : const Text('Publish Post'),
                 ),
