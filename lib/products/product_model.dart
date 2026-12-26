@@ -23,7 +23,7 @@ class ProductModel {
   factory ProductModel.fromJson(Map<String, dynamic> json) {
     return ProductModel(
       id: json['id'] ?? 0,
-      price: json['price'] ?? 0.0,
+      price: double.parse("${json['price']}"),
       description: json['description'] ?? "No description found.",
       category: json['category'] ?? "No category found.",
       title: json['title'] ?? 'Untitled Post',
@@ -37,7 +37,7 @@ class ProductModel {
   // Converts Dart Object -> JSON Map for HTTP POST
   Map<String, dynamic> toJson() {
     return {
-      'price': price,
+      // 'price': price,
       'description': description,
       'category': category,
       'title': title,

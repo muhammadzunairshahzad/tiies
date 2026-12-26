@@ -7,13 +7,13 @@ import 'package:tiie/provider/posts_model.dart';
 class PostProvider extends ChangeNotifier {
   List<PostsModel> _posts = [];
   bool _isLoading = false;
-  String? _errorMessage;
+  String? errorMessage;
   String _searchQuery = '';
 
   // Public Getters
   bool get isLoading => _isLoading;
-  String? get errorMessage => _errorMessage;
-  int get favoriteCount => _posts.where((p) => p.isFavorite).length;
+  int get favoriteCount =>
+      _posts.where((dataInList) => dataInList.isFavorite).length;
 
   /// Filtered list based on search query
   List<PostsModel> get posts {
@@ -27,7 +27,7 @@ class PostProvider extends ChangeNotifier {
 
   Future<void> fetchPosts() async {
     _isLoading = true;
-    _errorMessage = null;
+    errorMessage = null;
     notifyListeners();
 
     try {
@@ -36,25 +36,25 @@ class PostProvider extends ChangeNotifier {
       );
 
       if (response.statusCode == 200) {
-        final List<dynamic> data = jsonDecode(response.body);
-        _posts = data.map((json) => PostsModel.fromJson(json)).toList();
+        final List<dynamic> rawList = jsonDecode(response.body);
+        _posts = rawList.map((json) => PostsModel.fromJson(json)).toList();
       } else {
-        _errorMessage = 'Server Error: ${response.statusCode}';
+        errorMessage = 'Server Error: ${response.statusCode}';
       }
     } catch (e) {
-      _errorMessage = 'Network error. Please check your connection.';
+      errorMessage = 'Network error. Please check your connection.';
     } finally {
       _isLoading = false;
       notifyListeners();
-
-      /// Tells UI to rebuild with data or error
     }
   }
 
   void toggleFavorite(int postId) {
     final index = _posts.indexWhere((p) => p.id == postId);
+
     if (index != -1) {
       _posts[index].isFavorite = !_posts[index].isFavorite;
+
       notifyListeners();
 
       /// Updates BOTH the list icon & AppBar badge automatically!

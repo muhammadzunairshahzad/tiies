@@ -8,6 +8,8 @@ class PostsDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print(postId);
+
     /// Finds the live post from Provider so favorite status stays synced!
     final post = context.watch<PostProvider>().posts.firstWhere(
       (p) => p.id == postId,

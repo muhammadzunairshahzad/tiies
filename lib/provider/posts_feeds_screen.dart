@@ -95,8 +95,11 @@ class PostsFeedsScreen extends StatelessWidget {
                 post.isFavorite ? Icons.favorite : Icons.favorite_border,
                 color: post.isFavorite ? Colors.red : null,
               ),
-              onPressed: () =>
-                  context.read<PostProvider>().toggleFavorite(post.id),
+              onPressed: () {
+                print("Index: $index");
+                print("ID: ${post.id}");
+                context.read<PostProvider>().toggleFavorite(post.id);
+              },
             ),
             onTap: () {
               Navigator.push(
