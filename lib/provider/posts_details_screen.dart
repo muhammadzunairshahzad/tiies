@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tiie/provider/post_provider.dart';
+import 'package:tiie/provider/posts_model.dart';
 
 class PostsDetailScreen extends StatelessWidget {
   final int postId;
@@ -8,12 +9,21 @@ class PostsDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print(postId);
-
-    /// Finds the live post from Provider so favorite status stays synced!
-    final post = context.watch<PostProvider>().posts.firstWhere(
-      (p) => p.id == postId,
+    /// Reads the live post from Provider so the favourite status stays synced.
+    ///
+    /// This used to call `posts.firstWhere(...)`, which searches the FILTERED
+    /// list and throws a StateError the moment a filter hides this post.
+    /// postById() searches the full list and returns null instead of throwing.
+    final post = context.select<PostProvider, PostsModel?>(
+      (p) => p.postById(postId),
     );
+
+    if (post == null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Post')),
+        body: const Center(child: Text('This post is no longer available.')),
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(

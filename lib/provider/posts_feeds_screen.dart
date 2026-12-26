@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tiie/provider/post_provider.dart';
 import 'package:tiie/provider/posts_details_screen.dart';
+import 'package:tiie/provider/rebuild_lab_screen.dart';
+import 'package:tiie/provider/settings_screen.dart';
 
 class PostsFeedsScreen extends StatelessWidget {
   const PostsFeedsScreen({super.key});
@@ -15,11 +17,32 @@ class PostsFeedsScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Provider Feed'),
         actions: [
+          IconButton(
+            tooltip: 'Rebuild Lab',
+            icon: const Icon(Icons.science_outlined),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const RebuildLabScreen()),
+            ),
+          ),
+          IconButton(
+            tooltip: 'Settings',
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SettingsScreen()),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.only(right: 16.0),
             child: Center(
-              child: Badge(
-                label: Text('${provider.favoriteCount}'),
+              // Consumer instead of the screen-wide `provider` variable:
+              // only this badge rebuilds when the favourite count changes.
+              child: Consumer<PostProvider>(
+                builder: (context, p, child) => Badge(
+                  label: Text('${p.favoriteCount}'),
+                  child: child!,
+                ),
                 child: const Icon(Icons.favorite, color: Colors.red),
               ),
             ),
@@ -95,11 +118,8 @@ class PostsFeedsScreen extends StatelessWidget {
                 post.isFavorite ? Icons.favorite : Icons.favorite_border,
                 color: post.isFavorite ? Colors.red : null,
               ),
-              onPressed: () {
-                print("Index: $index");
-                print("ID: ${post.id}");
-                context.read<PostProvider>().toggleFavorite(post.id);
-              },
+              onPressed: () =>
+                  context.read<PostProvider>().toggleFavorite(post.id),
             ),
             onTap: () {
               Navigator.push(
